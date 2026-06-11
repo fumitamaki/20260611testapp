@@ -39,16 +39,25 @@ App Service は `requirements.txt` を検出して依存関係をインストー
 `.github/workflows/main_quizaz.yml` は `main` への push で次を実行します。
 
 - Python 3.11 で依存関係をインストールし、主要エンドポイントをテスト
+- 依存ライブラリを `.python_packages` に格納してデプロイ成果物へ同梱
 - Production へのデプロイを直列化
 - OneDeploy が一時的に失敗した場合、90秒待って1回だけ再試行
-- デプロイ後に `/health` を確認
+- デプロイ後に `/health` を確認（公開アクセス制限などによる失敗は警告扱い）
 
-Azure Portal が作成した OIDC の Federated Credential は `main` ブランチを
-subject としているため、deploy job には GitHub Environment を指定していません。
-Environment を追加する場合は、Azure 側の Federated Credential も
-`repo:fumitamaki/20260611testapp:environment:Production` に合わせて追加する必要があります。
+デプロイ認証には Azure Deployment Center が生成した Publish Profile の
+GitHub Secret を使用します。Publish Profile を再発行した場合は、Deployment
+Center から GitHub Actions の設定も再同期してください。
 
 OneDeploy が `409 Conflict` を返す場合、別のデプロイ処理が実行中、または App Service の SCM サイトに以前の処理が残っている可能性があります。Workflow の再試行でも解消しない場合は、Azure Portal の Deployment Center で進行中の処理がないことを確認し、App Service を再起動してから Workflow を再実行してください。同じアプリを更新する別の Workflow や外部パイプラインがある場合は停止します。
+
+公開URLが `403 Forbidden` を返す場合は、Azure Portal で次を確認します。
+
+- App Service の「概要」で状態が「実行中」になっている
+- 「ネットワーク」>「受信トラフィックの構成」に拒否ルールがない
+- 「認証」で未認証要求を拒否する設定になっていない
+- App Service の環境変数 `SCM_DO_BUILD_DURING_DEPLOYMENT` が `true`
+- 「構成」のスタートアップコマンドが `gunicorn --bind=0.0.0.0:8000 --timeout 120 app:app`
+- Log stream に起動エラーが出ていない
 
 ## 注意
 
