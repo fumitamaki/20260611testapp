@@ -58,6 +58,12 @@ jobs:
           assert sum(question["track"] == "AZ-900" for question in questions) == 8
           assert sum(question["track"] != "AZ-900" for question in questions) == 2
           assert all("answer" not in question for question in questions)
+          page = client.get("/")
+          assert "frame-ancestors 'none'" in page.headers["Content-Security-Policy"]
+          assert page.headers["Strict-Transport-Security"]
+          assert page.headers["X-Content-Type-Options"] == "nosniff"
+          assert page.headers["X-Frame-Options"] == "DENY"
+          assert client.get("/api/quiz").headers["Cache-Control"] == "no-store"
           PY
 
       - name: Upload deployment artifact

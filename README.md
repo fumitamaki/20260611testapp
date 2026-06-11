@@ -5,9 +5,30 @@ Azure 研修で使用する架空の学習ポータルです。Flask で動作�
 ## 主な機能
 
 - Azure の基礎を紹介するレスポンシブなランディングページ
-- サーバー側で採点する全5問の Azure クイズ
+- 50問のプールから毎回10問をランダム出題するAzureクイズ
 - `/health` によるヘルスチェック
 - Azure App Service (Linux / Python) 向けの起動スクリプト
+
+## セキュリティ
+
+- CSP、HSTS、クリックジャッキング防止などのHTTPセキュリティヘッダー
+- クイズAPIのキャッシュ禁止とリクエストサイズ制限
+- 正解と解説を問題一覧APIへ含めず、回答時のみサーバー側で判定
+- 外部リンクの `noopener noreferrer` 指定
+- GitHub SecretsによるPublish Profile管理
+- DependabotによるPython依存関係とGitHub Actionsの更新監視
+
+本サイトは認証、個人情報入力、スコア保存を行いません。これらを追加する場合は、認証・認可、CSRF対策、データ暗号化、監査ログ、保存期間の設計が別途必要です。
+
+Azure Portal 側では、次の設定も確認してください。
+
+- App Service の「HTTPS のみ」を有効化
+- 受信TLSの最小バージョンを組織の基準に合わせる（少なくともTLS 1.2）
+- 不要なFTP/FTPSアクセスと受信アクセスを制限
+- Application InsightsとApp Serviceログを有効化し、異常を監視
+- Publish Profileを定期的に再発行し、不要になった資格情報を失効
+
+現在のGitHub ActionsはPublish Profileを使用するため、SCM基本認証を無効化するとデプロイできません。より安全な短期トークン方式へ移行する場合は、Azure側のFederated CredentialとGitHub Actionsのsubjectを一致させたうえでOIDCを使用し、その後Publish ProfileとSCM基本認証を無効化します。
 
 ## ローカル起動
 

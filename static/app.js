@@ -65,9 +65,14 @@ function renderQuestion() {
 
   question.choices.forEach((choice, index) => {
     const button = document.createElement("button");
+    const letter = document.createElement("span");
+    const label = document.createElement("span");
     button.type = "button";
     button.className = "answer-button";
-    button.innerHTML = `<span class="answer-letter">${String.fromCharCode(65 + index)}</span><span>${choice}</span>`;
+    letter.className = "answer-letter";
+    letter.textContent = String.fromCharCode(65 + index);
+    label.textContent = choice;
+    button.append(letter, label);
     button.addEventListener("click", () => submitAnswer(index));
     elements.answers.appendChild(button);
   });
