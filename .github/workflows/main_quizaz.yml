@@ -43,14 +43,21 @@ jobs:
       - name: Validate application
         run: |
           python -m pip install -r requirements.txt
-          python -m compileall -q app.py
+          python -m compileall -q app.py quiz_data.py
           python - <<'PY'
           from app import app
+          from quiz_data import QUIZ_QUESTIONS
 
           client = app.test_client()
           assert client.get("/").status_code == 200
           assert client.get("/health").get_json() == {"status": "ok"}
-          assert len(client.get("/api/quiz").get_json()) == 5
+          assert len(QUIZ_QUESTIONS) == 50
+          questions = client.get("/api/quiz").get_json()
+          assert len(questions) == 10
+          assert len({question["id"] for question in questions}) == 10
+          assert sum(question["track"] == "AZ-900" for question in questions) == 8
+          assert sum(question["track"] != "AZ-900" for question in questions) == 2
+          assert all("answer" not in question for question in questions)
           PY
 
       - name: Upload deployment artifact
