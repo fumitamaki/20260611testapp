@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="架空の Azure 研修ポータル Cloud Compass。クラウドの基礎を楽しく学べます。">
+  <title>Cloud Compass | Azure Learning Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Cloud Compass ホーム">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M20 4 5 32h11l4-7 4 7h11L20 4Zm0 9.4 5.6 12.1h-4L20 22l-1.6 3.5h-4L20 13.4Z"/></svg>
+      </span>
+      <span>Cloud Compass</span>
+    </a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
+      <span class="sr-only">メニューを開く</span>
+    </button>
+    <nav id="main-nav" class="main-nav" aria-label="メインナビゲーション">
+      <a href="#learn">学習コンテンツ</a>
+      <a href="#roadmap">ロードマップ</a>
+      <a href="#quiz">Azure クイズ</a>
+      <a class="nav-cta" href="#quiz">腕試しをする</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow glow-one"></div>
+      <div class="hero-glow glow-two"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> Azure Learning Portal</div>
+        <h1>クラウドの世界へ、<br><em>迷わず進もう。</em></h1>
+        <p>Cloud Compass は、Azure の「なぜ？」を実践的に学ぶための架空の研修ポータルです。小さく試して、確かな知識に変えていきましょう。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#learn">学習をはじめる <span>→</span></a>
+          <a class="button button-ghost" href="#roadmap">
+            <span class="play-icon">▶</span> 3分でわかる学び方
+          </a>
+        </div>
+        <div class="hero-stats" aria-label="研修情報">
+          <div><strong>12</strong><span>Learning modules</span></div>
+          <div><strong>45<small>min</small></strong><span>Estimated time</span></div>
+          <div><strong>Beginner</strong><span>Skill level</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Azure 学習ダッシュボードのイメージ">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="visual-card main-card">
+          <div class="card-top">
+            <div>
+              <span class="label">TODAY'S PROGRESS</span>
+              <strong>Azure Fundamentals</strong>
+            </div>
+            <span class="status-dot">LIVE</span>
+          </div>
+          <div class="progress-ring" style="--progress: 72">
+            <div><strong>72%</strong><span>COMPLETE</span></div>
+          </div>
+          <div class="progress-meta">
+            <span>8 of 12 modules</span>
+            <span>Keep going!</span>
+          </div>
+          <div class="progress-track"><span></span></div>
+        </div>
+        <div class="visual-card floating-card service-card">
+          <span class="mini-icon">⌁</span>
+          <div><small>SERVICE FOCUS</small><strong>App Service</strong></div>
+        </div>
+        <div class="visual-card floating-card streak-card">
+          <span class="flame">✦</span>
+          <div><strong>5 day streak</strong><small>自己ベスト更新中</small></div>
+        </div>
+        <span class="dot-grid"></span>
+      </div>
+    </section>
+
+    <section class="trust-bar" aria-label="学習テーマ">
+      <span>LEARN THE CLOUD WITH</span>
+      <div>AZURE <b>COMPUTE</b></div>
+      <div>AZURE <b>STORAGE</b></div>
+      <div>AZURE <b>NETWORK</b></div>
+      <div>AZURE <b>SECURITY</b></div>
+    </section>
+
+    <section class="section learning-section" id="learn">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">LEARNING PATHS</span>
+          <h2>今日から使える、3つの基礎</h2>
+        </div>
+        <p>サービス名を覚えるだけではなく、どんな場面で、なぜ選ぶのかを短いストーリーで学びます。</p>
+      </div>
+      <div class="learning-grid">
+        <article class="learning-card card-blue">
+          <div class="card-number">01</div>
+          <div class="topic-icon">
+            <svg viewBox="0 0 48 48"><rect x="8" y="9" width="32" height="24" rx="3"/><path d="M16 39h16M24 33v6M15 17h7v7h-7zM27 17h6M27 23h6"/></svg>
+          </div>
+          <span class="card-tag">COMPUTE</span>
+          <h3>アプリを動かす場所を選ぶ</h3>
+          <p>Virtual Machines、App Service、Functions の違いを、管理範囲と用途から整理します。</p>
+          <a href="#roadmap">モジュールを見る <span>↗</span></a>
+          <div class="time">約 12 分</div>
+        </article>
+        <article class="learning-card card-violet">
+          <div class="card-number">02</div>
+          <div class="topic-icon">
+            <svg viewBox="0 0 48 48"><ellipse cx="24" cy="12" rx="14" ry="6"/><path d="M10 12v12c0 3.3 6.3 6 14 6s14-2.7 14-6V12M10 24v12c0 3.3 6.3 6 14 6s14-2.7 14-6V24"/></svg>
+          </div>
+          <span class="card-tag">STORAGE</span>
+          <h3>データの置き場所を考える</h3>
+          <p>Blob、Files、Database。データの形やアクセス方法に合わせた選択の勘所を学びます。</p>
+          <a href="#roadmap">モジュールを見る <span>↗</span></a>
+          <div class="time">約 15 分</div>
+        </article>
+        <article class="learning-card card-green">
+          <div class="card-number">03</div>
+          <div class="topic-icon">
+            <svg viewBox="0 0 48 48"><path d="M24 5 39 12v10c0 10-6.4 17.2-15 21-8.6-3.8-15-11-15-21V12l15-7Z"/><path d="m17 24 5 5 10-11"/></svg>
+          </div>
+          <span class="card-tag">SECURITY</span>
+          <h3>守るべき境界を見つける</h3>
+          <p>ID、権限、ネットワーク、データ。ゼロトラストの考え方を Azure の機能に結びつけます。</p>
+          <a href="#roadmap">モジュールを見る <span>↗</span></a>
+          <div class="time">約 18 分</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section roadmap-section" id="roadmap">
+      <div class="roadmap-copy">
+        <span class="section-kicker">YOUR ROADMAP</span>
+        <h2>知る、試す、<br>説明できる。</h2>
+        <p>クラウド学習は、知識を実際の判断に変えることが大切です。この研修では3つのステップを繰り返します。</p>
+        <div class="cost-note">
+          <span>¥</span>
+          <div><strong>コストを意識した構成</strong><small>無料枠・低価格プラン・削除手順まで確認</small></div>
+        </div>
+      </div>
+      <ol class="roadmap">
+        <li>
+          <span class="roadmap-number">1</span>
+          <div><small>UNDERSTAND</small><strong>概念をつかむ</strong><p>図と具体例で、サービスの役割を理解します。</p></div>
+        </li>
+        <li>
+          <span class="roadmap-number">2</span>
+          <div><small>EXPERIMENT</small><strong>小さく試す</strong><p>ハンズオンで、実際の画面と操作に触れます。</p></div>
+        </li>
+        <li>
+          <span class="roadmap-number">3</span>
+          <div><small>EXPLAIN</small><strong>自分の言葉にする</strong><p>クイズと振り返りで、判断基準を定着させます。</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section quiz-section" id="quiz">
+      <div class="quiz-intro">
+        <span class="section-kicker light">AZURE QUICK QUEST</span>
+        <h2>5問でチェック。<br><em>あなたの Azure 力は？</em></h2>
+        <p>基礎から App Service、セキュリティまで。結果は保存されないので、気軽に何度でも挑戦できます。</p>
+        <div class="quiz-features">
+          <span>✓ 全5問</span><span>✓ 約3分</span><span>✓ 解説つき</span>
+        </div>
+      </div>
+      <div class="quiz-shell">
+        <div id="quiz-loading" class="quiz-state">クイズを準備しています...</div>
+        <div id="quiz-game" hidden>
+          <div class="quiz-top">
+            <div>
+              <span id="question-count">QUESTION 1 / 5</span>
+              <strong id="question-category">基礎</strong>
+            </div>
+            <div class="score"><small>SCORE</small><strong id="score">0</strong></div>
+          </div>
+          <div class="quiz-progress"><span id="quiz-progress-bar"></span></div>
+          <h3 id="question-text"></h3>
+          <div id="answer-list" class="answer-list"></div>
+          <div id="feedback" class="feedback" hidden>
+            <strong id="feedback-title"></strong>
+            <p id="feedback-text"></p>
+          </div>
+          <button id="next-button" class="button quiz-next" type="button" hidden>次の問題へ <span>→</span></button>
+        </div>
+        <div id="quiz-result" class="quiz-result" hidden>
+          <span class="result-label">QUEST COMPLETE</span>
+          <div class="result-score"><strong id="result-score">0</strong><span>/ 5</span></div>
+          <h3 id="result-title"></h3>
+          <p id="result-message"></p>
+          <button id="retry-button" class="button quiz-next" type="button">もう一度挑戦する <span>↻</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div>
+        <span class="section-kicker">READY TO EXPLORE?</span>
+        <h2>次は Azure Portal で<br>実際に触れてみよう。</h2>
+      </div>
+      <a class="button button-dark" href="#top">トップに戻る <span>↑</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M20 4 5 32h11l4-7 4 7h11L20 4Zm0 9.4 5.6 12.1h-4L20 22l-1.6 3.5h-4L20 13.4Z"/></svg>
+      </span>
+      <span>Cloud Compass</span>
+    </a>
+    <p>Azure training sample portal. This site is fictional and is not affiliated with Microsoft.</p>
+    <span>© 2026 Cloud Compass</span>
+  </footer>
+</body>
+</html>
