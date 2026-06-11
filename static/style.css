@@ -503,6 +503,23 @@ h1 em, .quiz-intro em { color: var(--blue); font-style: normal; }
 .quiz-top > div:first-child { display: flex; flex-direction: column; gap: 4px; }
 .quiz-top span, .score small { color: #91a0b1; font: 800 8px "Manrope"; letter-spacing: .14em; }
 .quiz-top strong { color: var(--blue); font-size: 10px; }
+.question-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.question-meta .track-badge,
+.question-meta .difficulty-badge {
+  padding: 4px 7px;
+  border-radius: 5px;
+  font: 800 7px "Manrope";
+  letter-spacing: .08em;
+}
+.question-meta .track-badge { color: #526a84; background: #edf2f7; }
+.question-meta .difficulty-基礎 { color: #0b7c60; background: #e3f7f0; }
+.question-meta .difficulty-標準 { color: #1769ba; background: #e5f2ff; }
+.question-meta .difficulty-難問 {
+  color: #b44c0a;
+  background: #fff0df;
+  box-shadow: inset 0 0 0 1px #ffd1a6;
+}
+.question-meta .difficulty-難問::before { content: "◆ "; font-size: 6px; }
 .score { display: flex; align-items: baseline; gap: 6px; }
 .score strong { color: var(--navy); font: 800 24px "Manrope"; }
 .quiz-progress { height: 4px; margin: 17px 0 27px; overflow: hidden; background: #eaf0f5; border-radius: 4px; }

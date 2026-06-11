@@ -11,6 +11,8 @@ const elements = {
   result: document.querySelector("#quiz-result"),
   count: document.querySelector("#question-count"),
   category: document.querySelector("#question-category"),
+  track: document.querySelector("#question-track"),
+  difficulty: document.querySelector("#question-difficulty"),
   score: document.querySelector("#score"),
   progress: document.querySelector("#quiz-progress-bar"),
   question: document.querySelector("#question-text"),
@@ -21,15 +23,23 @@ const elements = {
   next: document.querySelector("#next-button"),
   retry: document.querySelector("#retry-button"),
   resultScore: document.querySelector("#result-score"),
+  resultTotal: document.querySelector("#result-total"),
   resultTitle: document.querySelector("#result-title"),
   resultMessage: document.querySelector("#result-message"),
 };
 
 async function loadQuiz() {
   try {
+    elements.loading.hidden = false;
+    elements.loading.textContent = "クイズを準備しています...";
+    elements.game.hidden = true;
+    elements.result.hidden = true;
     const response = await fetch("/api/quiz");
     if (!response.ok) throw new Error("Quiz API request failed");
     state.questions = await response.json();
+    state.current = 0;
+    state.score = 0;
+    state.answered = false;
     elements.loading.hidden = true;
     elements.game.hidden = false;
     renderQuestion();
@@ -43,6 +53,9 @@ function renderQuestion() {
   state.answered = false;
   elements.count.textContent = `QUESTION ${state.current + 1} / ${state.questions.length}`;
   elements.category.textContent = question.category;
+  elements.track.textContent = question.track;
+  elements.difficulty.textContent = question.difficulty;
+  elements.difficulty.className = `difficulty-badge difficulty-${question.difficulty}`;
   elements.score.textContent = state.score;
   elements.progress.style.width = `${((state.current + 1) / state.questions.length) * 100}%`;
   elements.question.textContent = question.question;
@@ -83,10 +96,13 @@ async function submitAnswer(selectedIndex) {
 
     if (result.correct) state.score += 1;
     elements.score.textContent = state.score;
-    elements.feedbackTitle.textContent = result.correct ? "正解です！" : "惜しい！ 正解を確認しましょう。";
+    elements.feedbackTitle.textContent = result.correct
+      ? "正解です！"
+      : "惜しい！ 正解を確認しましょう。";
     elements.feedbackText.textContent = result.explanation;
     elements.feedback.hidden = false;
-    elements.next.textContent = state.current === state.questions.length - 1 ? "結果を見る →" : "次の問題へ →";
+    elements.next.textContent =
+      state.current === state.questions.length - 1 ? "結果を見る →" : "次の問題へ →";
     elements.next.hidden = false;
   } catch (error) {
     state.answered = false;
@@ -100,13 +116,27 @@ function showResult() {
   elements.game.hidden = true;
   elements.result.hidden = false;
   elements.resultScore.textContent = state.score;
+  elements.resultTotal.textContent = `/ ${state.questions.length}`;
 
+  const percentage = state.score / state.questions.length;
   const messages = [
-    { min: 5, title: "Azure Navigator", body: "全問正解です。サービスの役割と選び方がしっかり身についています。" },
-    { min: 3, title: "Cloud Explorer", body: "よい調子です。解説を振り返れば、さらに判断の精度が上がります。" },
-    { min: 0, title: "Cloud Starter", body: "ここが学びのスタート地点です。学習カードを見直して、もう一度挑戦しましょう。" },
+    {
+      min: 0.85,
+      title: "Excellent",
+      body: "基礎から発展問題までよく理解できています。間違えた問題だけ公式教材で確認しましょう。",
+    },
+    {
+      min: 0.6,
+      title: "Good Progress",
+      body: "AZ-900の基礎は身についています。解説を振り返り、苦手な領域を公式教材で復習しましょう。",
+    },
+    {
+      min: 0,
+      title: "Keep Learning",
+      body: "ここから理解を深めていきましょう。まずはAZ-900の基礎問題と公式教材を見直すのがおすすめです。",
+    },
   ];
-  const result = messages.find((item) => state.score >= item.min);
+  const result = messages.find((item) => percentage >= item.min);
   elements.resultTitle.textContent = result.title;
   elements.resultMessage.textContent = result.body;
 }
@@ -120,13 +150,7 @@ elements.next.addEventListener("click", () => {
   }
 });
 
-elements.retry.addEventListener("click", () => {
-  state.current = 0;
-  state.score = 0;
-  elements.result.hidden = true;
-  elements.game.hidden = false;
-  renderQuestion();
-});
+elements.retry.addEventListener("click", loadQuiz);
 
 const menuButton = document.querySelector(".menu-button");
 const navigation = document.querySelector(".main-nav");

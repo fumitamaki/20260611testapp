@@ -40,12 +40,12 @@
         <p>Microsoft Azure Fundamentals（AZ-900）の受験準備ページです。Microsoft Learn の公式教材で試験範囲を確認し、確認クイズで理解度をチェックしましょう。</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#official">公式教材を確認する <span>→</span></a>
-          <a class="button button-ghost" href="#quiz">5問クイズに挑戦 <span>↓</span></a>
+          <a class="button button-ghost" href="#quiz">ランダム10問に挑戦 <span>↓</span></a>
         </div>
         <div class="hero-stats" aria-label="研修情報">
           <div><strong>AZ-900</strong><span>Exam</span></div>
           <div><strong>3</strong><span>Skill areas</span></div>
-          <div><strong>5</strong><span>Quiz questions</span></div>
+          <div><strong>50</strong><span>Question pool</span></div>
         </div>
       </div>
       <div class="hero-exam-card" aria-label="AZ-900 試験範囲">
@@ -142,10 +142,10 @@
     <section class="section quiz-section" id="quiz">
       <div class="quiz-intro">
         <span class="section-kicker light">AZ-900 CHECK QUIZ</span>
-        <h2>学んだ内容を、<br><em>5問で確認。</em></h2>
-        <p>AZ-900 の主要領域から出題する、このサイト独自の確認クイズです。Microsoft公式の試験問題ではありません。各問の解説を、復習ポイントの発見に役立ててください。</p>
+        <h2>50問からランダムに、<br><em>毎回10問。</em></h2>
+        <p>AZ-900 の主要領域を中心に、AZ-104相当の発展問題も出題します。毎回、基礎・標準問題8問と難問2問をランダムに選びます。</p>
         <div class="quiz-features">
-          <span>✓ 全5問</span><span>✓ 解説つき</span><span>✓ 結果保存なし</span>
+          <span>✓ 問題プール50問</span><span>✓ 1回10問</span><span>✓ 難問を毎回2問</span>
         </div>
         <div class="quiz-disclaimer">
           <strong>ご注意</strong>
@@ -157,8 +157,12 @@
         <div id="quiz-game" hidden>
           <div class="quiz-top">
             <div>
-              <span id="question-count">QUESTION 1 / 5</span>
-              <strong id="question-category">基礎</strong>
+              <span id="question-count">QUESTION 1 / 10</span>
+              <div class="question-meta">
+                <strong id="question-category">クラウドの概念</strong>
+                <span id="question-track" class="track-badge">AZ-900</span>
+                <span id="question-difficulty" class="difficulty-badge difficulty-基礎">基礎</span>
+              </div>
             </div>
             <div class="score"><small>SCORE</small><strong id="score">0</strong></div>
           </div>
@@ -173,7 +177,7 @@
         </div>
         <div id="quiz-result" class="quiz-result" hidden>
           <span class="result-label">QUEST COMPLETE</span>
-          <div class="result-score"><strong id="result-score">0</strong><span>/ 5</span></div>
+          <div class="result-score"><strong id="result-score">0</strong><span id="result-total">/ 10</span></div>
           <h3 id="result-title"></h3>
           <p id="result-message"></p>
           <button id="retry-button" class="button quiz-next" type="button">もう一度挑戦する <span>↻</span></button>
