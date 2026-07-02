@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AZ-900受験準備のためのMicrosoft公式リソース案内と理解度確認クイズ。">
+  <title>CTCT Azure Quest | AZ-900 Exam Preparation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="CTCT Azure Quest ホーム">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M20 4 5 32h11l4-7 4 7h11L20 4Zm0 9.4 5.6 12.1h-4L20 22l-1.6 3.5h-4L20 13.4Z"/></svg>
+      </span>
+      <span>CTCT Azure Quest</span>
+    </a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
+      <span class="sr-only">メニューを開く</span>
+    </button>
+    <nav id="main-nav" class="main-nav" aria-label="メインナビゲーション">
+      <a href="#official">公式リソース</a>
+      <a href="#quiz">Azure クイズ</a>
+      <a class="nav-cta" href="#quiz">クイズに挑戦</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow glow-one"></div>
+      <div class="hero-glow glow-two"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> AZ-900 EXAM PREPARATION</div>
+        <h1>公式情報で学び、<br><em>クイズで確かめる。</em></h1>
+        <p>Microsoft Azure Fundamentals（AZ-900）の受験準備ページです。Microsoft Learn の公式教材で試験範囲を確認し、確認クイズで理解度をチェックしましょう。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#official">公式教材を確認する <span>→</span></a>
+          <a class="button button-ghost" href="#quiz">ランダム10問に挑戦 <span>↓</span></a>
+        </div>
+        <div class="hero-stats" aria-label="研修情報">
+          <div><strong>AZ-900</strong><span>Exam</span></div>
+          <div><strong>3</strong><span>Skill areas</span></div>
+          <div><strong>50</strong><span>Question pool</span></div>
+        </div>
+      </div>
+      <div class="hero-exam-card" aria-label="AZ-900 試験範囲">
+        <div class="exam-card-head">
+          <div>
+            <span>MICROSOFT CERTIFICATION</span>
+            <strong>Azure Fundamentals</strong>
+          </div>
+          <span class="exam-code">AZ-900</span>
+        </div>
+        <p>試験で評価される3つのスキル領域</p>
+        <ol class="exam-domain-list">
+          <li>
+            <span>01</span>
+            <div><strong>クラウドの概念</strong><small>25–30%</small></div>
+          </li>
+          <li>
+            <span>02</span>
+            <div><strong>Azure のアーキテクチャとサービス</strong><small>35–40%</small></div>
+          </li>
+          <li>
+            <span>03</span>
+            <div><strong>Azure の管理とガバナンス</strong><small>30–35%</small></div>
+          </li>
+        </ol>
+        <a href="https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+           target="_blank" rel="noopener noreferrer">
+          Microsoft公式の学習ガイドで確認 <span>↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section official-section" id="official">
+      <div class="official-heading">
+        <div>
+          <span class="section-kicker">MICROSOFT OFFICIAL RESOURCES</span>
+          <h2>まずは公式情報で、<br>正しい範囲を学ぶ。</h2>
+        </div>
+        <p>このサイト独自の学習コースではありません。AZ-900 の学習と受験準備には、最新情報が掲載される Microsoft Learn の公式ページを使用してください。</p>
+      </div>
+
+      <div class="official-grid">
+        <a class="official-card resource-course"
+           href="https://learn.microsoft.com/ja-jp/training/courses/az-900t00"
+           target="_blank" rel="noopener noreferrer">
+          <div class="official-card-top">
+            <span class="resource-step">STEP 01</span>
+            <span class="external-icon" aria-hidden="true">↗</span>
+          </div>
+          <div class="resource-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M8 10h12c3 0 4 2 4 4v25c0-3-2-5-5-5H8V10Zm32 0H28c-3 0-4 2-4 4v25c0-3 2-5 5-5h11V10Z"/><path d="M13 17h6M13 22h6M29 17h6M29 22h6"/></svg>
+          </div>
+          <span class="resource-type">OFFICIAL COURSE</span>
+          <h3>AZ-900T00-A<br>公式コース</h3>
+          <p>クラウドの概念、コア Azure サービス、管理とガバナンスを体系的に学ぶ1日・初級レベルのコースです。</p>
+          <span class="resource-link">Microsoft Learn で学ぶ <b>→</b></span>
+        </a>
+
+        <a class="official-card resource-guide"
+           href="https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+           target="_blank" rel="noopener noreferrer">
+          <div class="official-card-top">
+            <span class="resource-step">STEP 02</span>
+            <span class="external-icon" aria-hidden="true">↗</span>
+          </div>
+          <div class="resource-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M9 7h25l5 5v29H9V7Z"/><path d="M34 7v6h5M15 20h18M15 26h18M15 32h11"/><path d="m29 35 3 3 6-7"/></svg>
+          </div>
+          <span class="resource-type">STUDY GUIDE</span>
+          <h3>試験 AZ-900<br>学習ガイド</h3>
+          <p>評価されるスキル、出題比率、試験更新を確認するための基準書です。学習の抜け漏れ確認に使います。</p>
+          <span class="resource-link">試験範囲を確認する <b>→</b></span>
+        </a>
+
+        <a class="official-card resource-cert"
+           href="https://learn.microsoft.com/ja-jp/credentials/certifications/azure-fundamentals/?practice-assessment-type=certification"
+           target="_blank" rel="noopener noreferrer">
+          <div class="official-card-top">
+            <span class="resource-step">STEP 03</span>
+            <span class="external-icon" aria-hidden="true">↗</span>
+          </div>
+          <div class="resource-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="21" r="13"/><path d="m17 34-2 9 9-5 9 5-2-9M18 21l4 4 8-9"/></svg>
+          </div>
+          <span class="resource-type">CERTIFICATION</span>
+          <h3>Azure Fundamentals<br>認定資格</h3>
+          <p>無料のプラクティス評価、試験サンドボックス、受験予約など、本番に向けた準備を進められます。</p>
+          <span class="resource-link">実力を確認する <b>→</b></span>
+        </a>
+      </div>
+      <p class="official-note"><span aria-hidden="true">ⓘ</span> 外部リンクは Microsoft Learn の公式サイトを新しいタブで開きます。</p>
+    </section>
+
+    <section class="section quiz-section" id="quiz">
+      <div class="quiz-intro">
+        <span class="section-kicker light">AZ-900 CHECK QUIZ</span>
+        <h2>50問からランダムに、<br><em>毎回10問。</em></h2>
+        <p>AZ-900 の主要領域を中心に、AZ-104相当の発展問題も出題します。毎回、基礎・標準問題8問と難問2問をランダムに選びます。</p>
+        <div class="quiz-features">
+          <span>✓ 問題プール50問</span><span>✓ 1回10問</span><span>✓ 難問を毎回2問</span>
+        </div>
+        <div class="quiz-disclaimer">
+          <strong>ご注意</strong>
+          <p>本クイズは学習補助用のオリジナル問題であり、実際の試験問題や合格可能性を示すものではありません。</p>
+        </div>
+      </div>
+      <div class="quiz-shell">
+        <div id="quiz-loading" class="quiz-state">クイズを準備しています...</div>
+        <div id="quiz-game" hidden>
+          <div class="quiz-top">
+            <div>
+              <span id="question-count">QUESTION 1 / 10</span>
+              <div class="question-meta">
+                <strong id="question-category">クラウドの概念</strong>
+                <span id="question-track" class="track-badge">AZ-900</span>
+                <span id="question-difficulty" class="difficulty-badge difficulty-基礎">基礎</span>
+              </div>
+            </div>
+            <div class="score"><small>SCORE</small><strong id="score">0</strong></div>
+          </div>
+          <div class="quiz-progress"><span id="quiz-progress-bar"></span></div>
+          <h3 id="question-text"></h3>
+          <div id="answer-list" class="answer-list"></div>
+          <div id="feedback" class="feedback" hidden>
+            <strong id="feedback-title"></strong>
+            <p id="feedback-text"></p>
+          </div>
+          <button id="next-button" class="button quiz-next" type="button" hidden>次の問題へ <span>→</span></button>
+        </div>
+        <div id="quiz-result" class="quiz-result" hidden>
+          <span class="result-label">QUEST COMPLETE</span>
+          <div class="result-score"><strong id="result-score">0</strong><span id="result-total">/ 10</span></div>
+          <h3 id="result-title"></h3>
+          <p id="result-message"></p>
+          <button id="retry-button" class="button quiz-next" type="button">もう一度挑戦する <span>↻</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div>
+        <span class="section-kicker">BACK TO OFFICIAL CONTENT</span>
+        <h2>クイズの後は、公式教材で<br>苦手分野を復習しよう。</h2>
+      </div>
+      <a class="button button-dark" href="#official">公式リソースを見る <span>↑</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M20 4 5 32h11l4-7 4 7h11L20 4Zm0 9.4 5.6 12.1h-4L20 22l-1.6 3.5h-4L20 13.4Z"/></svg>
+      </span>
+      <span>CTCT Azure Quest</span>
+    </a>
+    <p>AZ-900 learning support site. This site is unofficial and is not affiliated with Microsoft.</p>
+    <span>© 2026 CTCT Azure Quest</span>
+  </footer>
+</body>
+</html>
