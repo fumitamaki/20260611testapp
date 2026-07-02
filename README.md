@@ -1,4 +1,4 @@
-# Cloud Compass
+# CTCT Azure Quest
 
 Azure 研修で使用する架空の学習ポータルです。Flask で動作し、データベースや外部ストレージは使用しません。
 
